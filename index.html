@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Impossible Garden — a herbarium of plants that never existed</title>
+<meta name="description" content="A digital herbarium of procedurally grown plants that never existed anywhere on Earth. Scroll to cultivate, click the soil, or sow a word to grow your own specimen." />
+<meta name="theme-color" content="#05080b" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305080b'/%3E%3Cellipse cx='16' cy='20' rx='6' ry='8' transform='rotate(-20 16 20)' fill='%23e6b45c'/%3E%3Cpath d='M18 12 q4 -6 2 -9' stroke='%2393b894' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/styles.css" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<canvas id="garden" aria-hidden="true"></canvas>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="nav">
+  <a class="nav__brand" href="#top">Hortus <em>Impossibilis</em></a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#grammar">Grammar</a>
+    <a href="#herbarium">Herbarium</a>
+    <a href="#sow">Sow</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" id="top">
+    <p class="eyebrow">Est. in your browser &middot; Specimen no. 001</p>
+    <h1 class="hero__title">The Impossible<br /><em>Garden</em></h1>
+    <p class="hero__lede">A herbarium of plants that never grew anywhere on Earth &mdash;
+      cultivated from words, grown by your scroll.</p>
+    <p class="hero__cue"><span class="seed-dot" aria-hidden="true"></span> Scroll to cultivate</p>
+    <p class="hero__hint">or click the soil to plant &mdash; <span id="count">9</span>/19 grown</p>
+  </section>
+
+  <section class="section" id="grammar">
+    <div class="panel reveal">
+      <div class="section__head">
+        <span class="numeral" aria-hidden="true">I</span>
+        <div>
+          <h2>A Grammar of Growth</h2>
+          <p class="section__sub">How a rule becomes a root.</p>
+        </div>
+      </div>
+      <div class="grammar__grid">
+        <div class="grammar__text">
+          <p>In 1968 the biologist Aristid Lindenmayer asked how a filament of cells could
+            know where to branch. His answer was almost embarrassingly simple: give the
+            organism a sentence, a few rules for rewriting it, and let the sentence grow.</p>
+          <p>Every plant in this garden obeys the same trick. A seed word is hashed into
+            numbers; the numbers decide angles, lengths, leafiness, the colour of a petal.
+            The rule below is rewritten dozens of times &mdash; and out of that small
+            grammar steps something that has never drawn breath.</p>
+          <pre class="rules"><code id="rules-code">F &rarr; F[+F]F[&minus;F]F</code></pre>
+          <ul class="stats" id="stats">
+            <li><span>depth</span><b>&mdash;</b></li>
+            <li><span>branches</span><b>&mdash;</b></li>
+            <li><span>leaves</span><b>&mdash;</b></li>
+            <li><span>flowers</span><b>&mdash;</b></li>
+            <li><span>spread</span><b>&mdash;</b></li>
+            <li><span>seed</span><b id="stat-seed">&mdash;</b></li>
+          </ul>
+        </div>
+        <figure class="vitrine">
+          <canvas id="demo-canvas" aria-hidden="true"></canvas>
+          <figcaption>
+            <span class="binomial" id="demo-name">growing&hellip;</span>
+            <button class="btn btn--small" id="reseed-btn" type="button">Sow again</button>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="herbarium">
+    <div class="panel reveal">
+      <div class="section__head">
+        <span class="numeral" aria-hidden="true">II</span>
+        <div>
+          <h2>The Herbarium</h2>
+          <p class="section__sub">Pressed, mounted, and named &mdash; each from a single word.</p>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="more">
+        <button class="btn" id="gather-btn" type="button">Gather a new specimen</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sow">
+    <div class="panel panel--narrow reveal">
+      <div class="section__head section__head--center">
+        <span class="numeral" aria-hidden="true">III</span>
+        <div>
+          <h2>Sow a Word</h2>
+          <p class="section__sub">The same word always grows the same plant.</p>
+        </div>
+      </div>
+      <p class="sow__text">Choose carefully. <em>Basalt</em> and <em>melancholy</em> will never
+        agree with each other. Your specimen takes root in the soil below the page and
+        keeps its name for as long as the garden stands.</p>
+      <form class="sow__form" id="sow-form">
+        <input id="sow-input" name="seed" type="text" maxlength="28" autocomplete="off"
+               spellcheck="false" placeholder="e.g. melancholy" aria-label="Seed word" />
+        <button class="btn btn--gold" type="submit">Sow</button>
+      </form>
+      <p class="hint" id="sow-hint">19 plots &middot; <span id="room">room enough</span></p>
+      <div class="sown" id="sown" hidden>
+        <p class="sown__label">Sown this session</p>
+        <ul class="chips" id="chips"></ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__line">Grown with canvas, patience, and no photosynthesis.</p>
+  <p class="footer__meta">The Impossible Garden &middot; MMXXVI &middot;
+    <a href="#top">back to the seed &uarr;</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast__name"></span>
+  <span class="toast__sub"></span>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

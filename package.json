@@ -1,0 +1,10 @@
+{
+  "name": "impossible-garden",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Impossible Garden — a herbarium of procedurally grown plants that never existed",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080"
+  }
+}
